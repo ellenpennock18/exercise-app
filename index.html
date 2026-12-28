@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>My strength exercises</title>
+<style>
+:root{--red:#c8202f;--dark:#8f1420;--ink:#1b1b1d;--soft:#5b5b61;--line:#d9d9dc;--yellow:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.5 "Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:46px;padding:8px 20px;border:2px solid var(--ink);border-radius:8px;background:#fff;font-weight:600;cursor:pointer}
+button:hover{background:#f1f1f3}
+button.main{background:var(--red);border-color:var(--red);color:#fff}
+button.main:hover{background:var(--dark)}
+:focus-visible{outline:3px solid #1c62c9;outline-offset:2px}
+header{background:var(--red);color:#fff;padding:14px 28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:30px;line-height:1.1}
+header button{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+header button:hover{background:#ffe07a}
+#notice{background:var(--yellow);padding:12px 28px}
+#app{display:grid;grid-template-columns:380px minmax(0,1fr);max-width:1500px;margin:auto}
+aside{padding:24px 20px 24px 28px;border-right:1px solid var(--line)}
+input,textarea,select{font:inherit;color:inherit;width:100%;padding:10px 12px;border:2px solid #85858c;border-radius:8px;background:#fff}
+#list{list-style:none;margin:16px 0;padding:0;display:grid;gap:6px}
+#list button{width:100%;display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:8px;border-color:transparent}
+#list button[aria-current=true]{background:#fbe6e8;border-color:var(--red)}
+#list img{width:112px;height:63px;object-fit:cover;border-radius:5px;background:var(--ink);display:block}
+#list strong,#list small{display:block;overflow-wrap:anywhere;line-height:1.3}
+#list small{color:var(--soft);font-size:16px;font-weight:400}
+#backup{border-top:1px solid var(--line);padding-top:12px;font-size:16px}
+#backup summary{cursor:pointer;padding:8px 0}
+#backup button{margin:0 6px 8px 0}
+main{padding:24px 28px 48px}
+#player{aspect-ratio:16/9;max-height:62vh;width:100%;background:#000;border-radius:8px;overflow:hidden}
+#player iframe{width:100%;height:100%;border:0;display:block}
+#title{font-size:36px;line-height:1.15;margin:22px 0 14px;overflow-wrap:anywhere}
+.goals{display:flex;flex-wrap:wrap;gap:14px}
+.goals div{background:var(--ink);color:#fff;border-radius:8px;padding:10px 26px;min-width:140px}
+.goals b{display:block;font-size:30px;line-height:1.25;overflow-wrap:anywhere}
+#where{margin:20px 0 0;color:var(--soft)}
+#title{margin-top:4px!important}
+#list h3{font-size:18px;line-height:1.3;margin:16px 0 4px;color:var(--dark)}
+#about{margin:12px 0;font-size:16px}#about summary{cursor:pointer;padding:6px 0;font-weight:600}
+#about p{white-space:pre-wrap;margin:4px 0}
+#desc button{padding:4px 12px;min-height:40px;margin:3px 0}
+#desc{white-space:pre-wrap;overflow-wrap:anywhere;max-width:70ch;font-size:20px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+#empty{padding:9vh 28px;text-align:center;max-width:620px;margin:auto}
+#empty svg{width:min(420px,100%)}
+#empty h2{font-size:34px;line-height:1.15;margin:20px 0 8px}
+dialog{border:0;border-radius:12px;padding:28px;width:min(620px,calc(100vw - 24px));color:var(--ink)}
+dialog::backdrop{background:#000a}
+dialog h2{margin:0 0 12px;font-size:28px}
+label{display:block;font-weight:600;margin-top:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#preview{display:block;width:220px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;margin-top:10px;background:#000}
+#delProgram{margin:8px 0 14px;min-height:40px;padding:4px 14px;font-size:16px}
+.novideo{height:100%;min-height:200px;display:grid;place-content:center;justify-items:center;gap:8px;background:#e4e4e7}.novideo p{margin:0;font-size:22px}
+fieldset details{margin-top:8px;font-size:16px}fieldset summary{cursor:pointer;padding:8px 0;font-weight:600}fieldset h3{font-size:16px;margin:10px 0 2px}fieldset ul{margin:0;padding-left:20px}
+.heads{display:flex;flex-wrap:wrap;gap:10px}header #sheet{background:transparent;border-color:#fff;color:#fff}header #sheet:hover{background:var(--dark)}
+select+input{margin-top:8px}
+fieldset{border:2px solid var(--line);border-radius:8px;margin:0 0 14px;padding:6px 16px 16px}legend{padding:0 6px}legend .check{font-weight:600;margin:0}fieldset p{margin:4px 0;font-size:16px;overflow-wrap:anywhere}
+#locked{max-width:480px;margin:auto;padding:9vh 28px}#locked h2{font-size:34px;line-height:1.15;margin:0 0 8px}
+.check{display:flex;gap:10px;align-items:center;font-weight:400}.check input{width:22px;height:22px}
+#error,.error{color:#b00718;font-weight:600;margin:8px 0 0}
+#toast{position:fixed;right:12px;bottom:24px;background:var(--ink);color:#fff;border-radius:8px;padding:12px 20px;display:flex;gap:16px;align-items:center;max-width:calc(100vw - 24px)}
+#toast button{color:var(--ink)}
+@media(min-width:701px){html,body{height:100%}body{display:flex;flex-direction:column}#app{flex:1;min-height:0;width:100%;grid-template-columns:clamp(270px,30vw,380px) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}aside,main{overflow-y:auto}}
+@media(max-width:700px){#app{grid-template-columns:minmax(0,1fr)}main{order:-1;padding:16px}aside{border:0;padding:16px}}
+</style>
+</head>
+<body>
+<header><h1>My strength exercises</h1><div class="heads"><button id="sheet">Upload spreadsheet</button><button id="add">Add exercise</button></div></header>
+<p id="notice" style="margin:0" hidden>Videos can't play while this is opened as a file on the computer. On a Mac, open Start Exercise App instead.</p>
+
+<div id="locked" hidden>
+  <h2>Enter the password</h2>
+  <p id="unlockNote"></p>
+  <form id="unlockForm"><label for="unlockPw">Password</label><input id="unlockPw" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false">
+  <label class="check"><input type="checkbox" id="unlockShow"> Show password</label>
+  <p id="unlockError" class="error" role="alert"></p>
+  <div class="row"><button class="main" id="unlockGo">Open my exercises</button><button type="button" id="unlockCancel" hidden>Cancel</button></div></form>
+</div>
+
+<div id="empty" hidden>
+  <svg viewBox="0 0 420 150" aria-hidden="true"><rect x="10" y="69" width="400" height="12" rx="6" fill="#85858c"/><rect x="62" y="10" width="30" height="130" rx="8" fill="#c8202f"/><rect x="328" y="10" width="30" height="130" rx="8" fill="#c8202f"/><rect x="96" y="28" width="22" height="94" rx="7" fill="#1b1b1d"/><rect x="302" y="28" width="22" height="94" rx="7" fill="#1b1b1d"/><rect x="122" y="60" width="10" height="30" rx="3" fill="#ffd23f"/><rect x="288" y="60" width="10" height="30" rx="3" fill="#ffd23f"/></svg>
+  <h2>Add your first exercise</h2>
+  <p>Copy a video's link from YouTube, then paste it here with the name, sets and reps.</p>
+  <button class="main" id="addFirst">Add exercise</button> <button id="sheetFirst">Upload spreadsheet</button>
+  <p>Already have an exercise file? <br><button id="restoreFirst" style="margin-top:8px">Load exercise file</button></p>
+</div>
+
+<div id="app" hidden>
+  <aside>
+    <label for="program" style="margin:0 0 4px">Program</label><select id="program"></select>
+    <button id="delProgram">Delete program</button>
+    <details id="about"><summary>About this program</summary><p id="aboutText"></p></details>
+    <input id="search" type="search" placeholder="Search all programs" aria-label="Search exercises">
+    <ul id="list"></ul><p id="none" hidden>No exercises match.</p>
+    <details id="backup"><summary>Backup</summary>
+      <p id="savedWhere">Exercises are saved in this browser on this computer. Save a backup file to keep them safe.</p>
+      <button id="save">Save backup</button><button id="restore">Restore backup</button>
+      <button id="reload" hidden>Load shared exercises</button>
+      <p>To share these exercises on the website, make a file that only opens with a password.</p>
+      <button id="lock">Make locked file</button></details>
+  </aside>
+  <main>
+    <div id="player"></div>
+    <p id="where"></p><h2 id="title"></h2>
+    <div class="goals"><div id="setsBox">Sets<b id="sets"></b></div><div id="repsBox">Reps<b id="reps"></b></div></div>
+    <p id="desc"></p><button id="mainVideo" hidden>Back to main video</button>
+    <div class="row"><button id="prev">Previous</button><button id="next">Next</button><button id="edit">Edit</button><button id="del">Delete</button></div>
+  </main>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgTitle"><form id="form" novalidate>
+  <h2 id="dlgTitle"></h2>
+  <label for="fUrl">YouTube link (leave blank if there isn't one)</label><input id="fUrl" autocomplete="off" placeholder="Paste the link here">
+  <img id="preview" alt="Video preview" hidden>
+  <label for="fName">Exercise name</label><input id="fName" autocomplete="off">
+  <div class="two"><div><label for="fSets">Sets</label><input id="fSets" placeholder="3 or 2-3" autocomplete="off"></div>
+  <div><label for="fReps">Reps</label><input id="fReps" placeholder="8 per side" autocomplete="off"></div></div>
+  <div class="two"><div><label for="fProgram">Program</label><select id="fProgram"></select><input id="fProgramNew" aria-label="New program name" placeholder="New program name" autocomplete="off" hidden></div>
+  <div><label for="fOrder">Order label</label><input id="fOrder" placeholder="1a or Prep A" autocomplete="off"></div></div>
+  <label for="fDay">Day</label><select id="fDay"></select><input id="fDayNew" aria-label="New day name" placeholder="New day name, such as Day 1 - core" autocomplete="off" hidden>
+  <label for="fDesc">Notes</label><textarea id="fDesc" rows="4"></textarea>
+  <p id="error" role="alert"></p>
+  <div class="row"><button class="main" type="submit">Save</button><button type="button" id="cancel">Cancel</button></div>
+</form></dialog>
+<dialog id="sheetDlg" aria-labelledby="sheetTitle"><form id="sheetForm" novalidate>
+  <h2 id="sheetTitle">Add from spreadsheet</h2>
+  <p>Check what was found, then choose where each sheet goes.</p>
+  <div id="sheetList"></div>
+  <p id="sheetError" class="error" role="alert"></p>
+  <div class="row"><button class="main">Add to my exercises</button><button type="button" id="sheetCancel">Cancel</button></div>
+</form></dialog>
+<input type="file" id="sheetFile" accept=".xlsx,.xlsm,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+<dialog id="delDlg" aria-labelledby="delTitle">
+  <h2 id="delTitle"></h2><p id="delText"></p>
+  <div class="row"><button class="main" id="delYes">Delete program</button><button id="delNo" autofocus>Keep it</button></div>
+</dialog>
+<dialog id="lockDlg" aria-labelledby="lockTitle"><form id="lockForm">
+  <h2 id="lockTitle">Make locked file</h2>
+  <p>Choose four or more random words. Capitals and extra spaces don't matter. The password can't be recovered, so write it down.</p>
+  <label for="lockPw">Password</label><input id="lockPw" type="password" autocomplete="new-password" spellcheck="false">
+  <label for="lockPw2">Password again</label><input id="lockPw2" type="password" autocomplete="new-password" spellcheck="false">
+  <label class="check"><input type="checkbox" id="lockShow"> Show password</label>
+  <p id="lockError" class="error" role="alert"></p>
+  <div class="row"><button class="main" id="lockGo">Make file</button><button type="button" id="lockCancel">Cancel</button></div>
+</form></dialog>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<div id="toast" role="status" hidden><span id="msg"></span><button id="undo">Undo</button></div>
+
+<script>
+{
+const $ = id => document.getElementById(id), KEY = 'strength-exercises';
+let notes = {}, items = [], current = null, editing = null, playing = null, undoFn = null, timer;
+
+// Accepts watch, youtu.be, shorts, embed and live links, or a bare video id.
+function videoId(text) {
+  text = text.trim();
+  const ok = s => /^[\w-]{11}$/.test(s || '') ? s : null;
+  if (ok(text)) return text;
+  try {
+    const u = new URL(/^https?:\/\//i.test(text) ? text : 'https://' + text);
+    const host = u.hostname.replace(/^(www|m|music)\./, ''), p = u.pathname.split('/');
+    if (host === 'youtu.be') return ok(p[1]);
+    if (host !== 'youtube.com' && host !== 'youtube-nocookie.com') return null;
+    return ok(u.searchParams.get('v')) || (['shorts', 'embed', 'live'].includes(p[1]) ? ok(p[2]) : null);
+  } catch { return null; }
+}
+const thumb = v => `https://i.ytimg.com/vi/${v}/mqdefault.jpg`;
+// Reads the current format and the first version's plain list.
+function clean(data) {
+  const text = v => v == null ? '' : String(v), a = Array.isArray(data) ? data : data?.items || [], seen = new Set();
+  const list = a.filter(x => x && x.name).map((x, n) => {
+    let id = text(x.id) || 'item-' + n; while (seen.has(id)) id += '-' + n; seen.add(id);
+    return {id, program: text(x.program) || 'My exercises', day: text(x.day) || 'Exercises', order: text(x.order), video: /^[\w-]{11}$/.test(x.video) ? x.video : '', name: text(x.name), sets: text(x.sets), reps: text(x.reps), desc: text(x.desc)};
+  });
+  const n = {}; for (const [k, v] of Object.entries(data?.notes || {})) n[k] = text(v);
+  return {items: list, notes: n};
+}
+// Tries YouTube's second picture address, then falls back to a plain play symbol.
+const PLAY = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="#1b1b1d"/><path d="M135 55v70l60-35z" fill="#fff"/></svg>');
+const BLANK = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="#e4e4e7"/><g fill="#85858c"><rect x="90" y="84" width="140" height="12"/><rect x="104" y="54" width="20" height="72" rx="5"/><rect x="196" y="54" width="20" height="72" rx="5"/></g></svg>');
+function picture(img, v) {
+  if (!v) { img.onerror = null; img.src = BLANK; return; }
+  const next = [`https://img.youtube.com/vi/${v}/mqdefault.jpg`, PLAY];
+  img.onerror = () => { if (next.length) img.src = next.shift(); };
+  img.src = thumb(v);
+}
+function toVideo() { scrollTo(0, 0); document.querySelector('main').scrollTop = 0; }
+// On a phone the list sits below the video, so go up to it. On a computer nothing moves.
+function toVideoOnPhone() { if (matchMedia('(max-width:700px)').matches) toVideo(); }
+let drawn = '', local = false; // local: started with the Mac starter, which keeps the list in a file
+// Locked exercises: a file beside this page, readable only with the password.
+const LOCKED = 'exercises.locked.json';
+let shared = null;
+const b64 = u => btoa(Array.from(u, c => String.fromCharCode(c)).join('')), un64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const tidy = p => p.normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase();
+async function keyFor(password, salt, rounds) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(tidy(password)), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name: 'PBKDF2', hash: 'SHA-256', salt, iterations: rounds}, base, {name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']);
+}
+async function lockUp(data, password) {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), rounds = 600000;
+  const box = await crypto.subtle.encrypt({name: 'AES-GCM', iv}, await keyFor(password, salt, rounds), new TextEncoder().encode(JSON.stringify(data)));
+  return {locked: 1, rounds, salt: b64(salt), iv: b64(iv), data: b64(new Uint8Array(box))};
+}
+async function unlock(f, password) {
+  const box = await crypto.subtle.decrypt({name: 'AES-GCM', iv: un64(f.iv)}, await keyFor(password, un64(f.salt), f.rounds), un64(f.data));
+  return clean(JSON.parse(new TextDecoder().decode(box)));
+}
+async function findShared() {
+  if (location.protocol === 'file:') return;
+  try {
+    const r = await fetch(LOCKED, {cache: 'no-store'}), f = r.ok && await r.json();
+    if (f && f.locked === 1 && f.rounds >= 1 && f.rounds <= 5e6 && f.salt && f.iv && f.data) { shared = f; $('reload').hidden = false; }
+  } catch {}
+}
+function askPassword() {
+  $('empty').hidden = $('app').hidden = $('add').hidden = $('sheet').hidden = true; $('locked').hidden = false;
+  $('player').replaceChildren(); playing = null;
+  $('unlockCancel').hidden = !items.length;
+  $('unlockNote').textContent = items.length ? 'This updates the shared programs, including any changes you made to them. Programs you added yourself stay.' : 'You only need to do this once in this browser.'; $('unlockError').textContent = ''; $('unlockPw').value = ''; $('unlockPw').focus();
+}
+function download(data, name) {
+  const a = document.createElement('a'), url = URL.createObjectURL(new Blob([data], {type: 'application/json'}));
+  a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+// ---------- Spreadsheets ----------
+// An .xlsx file is a zip of XML files. Browsers can read both, so nothing is sent anywhere.
+async function unzip(buffer) {
+  const b = new Uint8Array(buffer), v = new DataView(buffer), files = {}; let e = b.length - 22, total = 0;
+  while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw Error('not a zip');
+  let at = v.getUint32(e + 16, true);
+  for (let n = v.getUint16(e + 10, true); n--;) {
+    const method = v.getUint16(at + 10, true), size = v.getUint32(at + 20, true), nameLen = v.getUint16(at + 28, true), from = v.getUint32(at + 42, true);
+    const name = new TextDecoder().decode(b.subarray(at + 46, at + 46 + nameLen));
+    at += 46 + nameLen + v.getUint16(at + 30, true) + v.getUint16(at + 32, true);
+    if (!/\.(xml|rels)$/.test(name)) continue;
+    const start = from + 30 + v.getUint16(from + 26, true) + v.getUint16(from + 28, true), raw = b.subarray(start, start + size);
+    if (method === 0) { files[name] = new TextDecoder().decode(raw); continue; }
+    const reader = new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(), parts = [];
+    for (let r; !(r = await reader.read()).done;) { total += r.value.length; if (total > 6e7) throw Error('too big'); parts.push(r.value); }
+    files[name] = await new Blob(parts).text();
+  }
+  return files;
+}
+// Returns [{name, rows: [[{text, link}]]}] for the visible sheets.
+async function readWorkbook(buffer) {
+  const files = await unzip(buffer), xml = n => new DOMParser().parseFromString(files[n] || '<x/>', 'text/xml');
+  const all = (node, tag) => [...node.getElementsByTagNameNS('*', tag)], rid = n => [...n.attributes].find(a => a.localName === 'id' && a.name.includes(':'))?.value;
+  const rels = n => Object.fromEntries(all(xml(n), 'Relationship').map(r => [r.getAttribute('Id'), r.getAttribute('Target')]));
+  const words = n => all(n, 't').filter(x => x.parentNode.localName !== 'rPh').map(x => x.textContent).join('');
+  const strings = all(xml('xl/sharedStrings.xml'), 'si').map(words), where = rels('xl/_rels/workbook.xml.rels');
+  const spot = ref => { const m = /^([A-Z]+)(\d+)/.exec(ref); return [m[2] - 1, [...m[1]].reduce((a, c) => a * 26 + c.charCodeAt(0) - 64, 0) - 1]; };
+  return all(xml('xl/workbook.xml'), 'sheet').filter(s => !/hidden/i.test(s.getAttribute('state') || '')).map(s => {
+    const target = where[rid(s)] || '', path = target.startsWith('/') ? target.slice(1) : 'xl/' + target, doc = xml(path), rows = [];
+    const cell = (r, c) => (rows[r] ??= [])[c] ??= {text: '', link: ''};
+    for (const c of all(doc, 'c')) {
+      if (!c.getAttribute('r')) continue;
+      const [r, k] = spot(c.getAttribute('r')), type = c.getAttribute('t'), raw = all(c, 'v')[0]?.textContent ?? ''; if (r > 5000 || k > 50) continue;
+      const text = type === 's' ? strings[raw] ?? '' : type === 'inlineStr' ? words(c) : type === 'e' ? '' : type === 'str' || raw === '' ? raw : String(Number(raw));
+      const x = cell(r, k); x.text = text.replace(/\r/g, '').trim(); x.link = /HYPERLINK\(\s*"([^"]+)"/i.exec(all(c, 'f')[0]?.textContent || '')?.[1] || '';
+    }
+    const links = rels(path.replace(/([^/]+)$/, '_rels/$1.rels'));
+    for (const h of all(doc, 'hyperlink')) { const [r, k] = spot(h.getAttribute('ref')); if (rows[r]?.[k]) rows[r][k].link ||= links[rid(h)] || ''; }
+    return {name: s.getAttribute('name'), rows: Array.from(rows, r => Array.from(r || [], c => c || {text: '', link: ''}))};
+  });
+}
+const linkIn = c => { for (const w of [...((c?.text || '').match(/\S*youtu\S*/gi) || []), c?.link || '']) { const v = videoId(w.replace(/[).,;]+$/, '')); if (v) return v; } return null; };
+function splitSets(text) {
+  const m = /^(\d+(?:-\d+)?) (?:sets?|seets|rounds?)\b(?: of| -|,)?\s*(.+)/is.exec(text) || /^(\d+) ?[x\u00d7] ?(\d.*)/is.exec(text);
+  return m ? [m[1], m[2]] : ['', text.replace(/^[x\u00d7]\s*(?=\d)/i, '')];
+}
+const webLinks = c => [...((c?.text || '').match(/https?:\/\/[^\s)]+/gi) || []), c?.link || ''].filter(w => /^https?:/i.test(w) && !videoId(w));
+// ---- Working out a sheet's layout. Trainers all do it differently, so go by headings first, then by what the cells hold.
+const HEADS = {name: /^(exercises?|movements?|exercise name|name|drill)$/i, video: /^(video|link|youtube|demo).*|.*(video|link)$/i, sets: /^sets?$/i, reps: /^(sets?.{0,4}reps?.*|reps?\b.*|rep range|duration|time|prescription)$/i, notes: /^(notes?|descriptions?|cues?|comments?|instructions?)$/i, order: /^(order|#|no\.?)$/i};
+const isHead = s => Object.values(HEADS).some(re => re.test(s)), NONE = {name: -1, video: -1, sets: -1, reps: -1, notes: -1, order: -1};
+const goalLike = s => s.length < 60 && /^[x\u00d7]?\s*\d+\s*(-|to|x|s\b|sec|min|reps?|sets?|rounds?|each|per|\/|$|breath)/i.test(s);
+const dayLike = s => /\b(day|week|warm.?up|cool.?down|circuit|round|pair|group|superset|block|activation|mobility|optional|finisher|core|strength)\b/i.test(s);
+function headingRow(r) {
+  if (r.filter(c => c.text && isHead(c.text)).length < 2) return null;
+  const m = {...NONE}; r.forEach((c, k) => { const role = Object.keys(HEADS).find(x => m[x] < 0 && c.text && HEADS[x].test(c.text)); if (role) m[role] = k; });
+  return m;
+}
+function guessColumns(rows) {
+  const top = rows.map(headingRow).find(Boolean), m = {...NONE, ...top}, wide = Math.max(0, ...rows.map(r => r.length)), body = rows.filter(r => !headingRow(r));
+  const stat = Array.from({length: wide}, (_, k) => {
+    const cells = body.map(r => r[k]).filter(c => c?.text), words = cells.filter(c => !/^https?:|youtu\.?be/i.test(c.text)).map(c => c.text);
+    return {k, n: cells.length, links: cells.filter(linkIn).length, words, kinds: new Set(words).size, goals: words.filter(goalLike).length, size: words.reduce((a, w) => a + w.length, 0) / (words.length || 1)};
+  });
+  const best = (list, score) => list.filter(s => score(s) > 0).sort((a, b) => score(b) - score(a) || a.k - b.k)[0]?.k ?? -1, free = () => stat.filter(s => !Object.values(m).includes(s.k));
+  if (m.video < 0) m.video = best(stat.filter(s => s.k !== m.notes), s => s.links);
+  if (m.name < 0) {
+    const v = stat[m.video];
+    if (v && v.kinds > 1 && v.kinds > v.n / 2) m.name = v.k; // the links sit behind the exercise names
+    else m.name = best(free(), s => s.size < 4 || s.goals > s.words.length / 2 ? 0 : s.kinds - (v ? Math.abs(s.k - v.k) : s.k) * 2 - (s.size > 60 ? 50 : 0));
+  }
+  if (m.reps < 0) m.reps = best(free(), s => s.goals);
+  if (!top && m.order < 0) m.order = best(free().filter(s => s.k < m.name), s => s.size < 9 ? s.n : 0);
+  if (top && m.order < 0 && m.name > 0 && !Object.values(m).includes(m.name - 1)) m.order = m.name - 1;
+  if (!top && m.notes < 0) m.notes = best(free().filter(s => s.k > m.name), s => s.size > 8 ? s.n : 0);
+  return m;
+}
+function readProgram(sheet) {
+  const rows = sheet.rows, start = sheet.fixed || guessColumns(rows), text = (r, k) => k < 0 ? '' : r[k]?.text || '';
+  const go = loose => {
+    let col = start, labels = [], day = '', waiting = [], headed = false, title = '', intro = []; const found = [];
+    const settle = () => { // decide what the lines above this exercise were: title, introduction or a day heading
+      if (!waiting.length) return;
+      if (!found.length) {
+        const above = waiting.filter(w => !w.headed), below = waiting.filter(w => w.headed);
+        if (!below.length && (above.length > 1 || dayLike(above[0]?.s || ''))) below.push(above.length > 1 ? above.pop() : above[0]);
+        title = above[0]?.s || ''; intro = above.slice(1).map(w => w.s); day = below.map(w => w.s).join(': ');
+      } else day = waiting.map(w => w.s).join(': ');
+      waiting = [];
+    };
+    rows.forEach((r, at) => {
+      const filled = r.filter(c => c.text); if (!filled.length) return;
+      const h = headingRow(r); if (h) { headed = true; labels = r.map(c => c.text); if (!sheet.fixed && h.name >= 0) col = {...guessColumns(rows), ...Object.fromEntries(Object.entries(h).filter(e => e[1] >= 0))}; return; }
+      let name = text(r, col.name), goal = text(r, col.reps), setText = text(r, col.sets), note = text(r, col.notes);
+      const label = isHead(goal) || isHead(setText); // such as "Pair 1 | REPS"
+      const spot = [col.video, col.name, ...r.keys()].find(k => k >= 0 && k !== col.notes && linkIn(r[k])), video = linkIn(r[spot]) || linkIn(r[col.notes]) || '';
+      if (spot === col.reps && col.video !== col.name) goal = text(r, col.video); // two cells swapped
+      const web = r.flatMap(webLinks).filter(w => !note.includes(w));
+      const real = !label && (goal || setText || video || web.length || (name && note && !dayLike(name)) || (loose && name && !dayLike(name) && (found.length || waiting.length)));
+      if (!real) { if (!name || label || filled.length === 1 || !note) waiting.push({s: name || filled[0].text, headed}); else waiting.push({s: name + ': ' + note, headed}); return; }
+      settle();
+      // Columns with no place in the app, such as Rest or Tempo, go in the notes so nothing is lost.
+      const extra = r.flatMap((c, k) => c.text && !Object.values(col).includes(k) && !linkIn(c) ? [(labels[k] ? labels[k] + ': ' : '') + c.text] : []);
+      const [sets, reps] = col.sets >= 0 ? [setText, goal.replace(/^[x\u00d7]\s*(?=\d)/i, '')] : splitSets(goal);
+      found.push({order: text(r, col.order), name: name || 'Unnamed exercise', video, sets, reps, desc: [note, ...extra, ...new Set(web.filter(w => !extra.join().includes(w)))].filter(Boolean).join('\n'), day: day || 'Exercises', row: name ? 0 : at + 1});
+    });
+    if (!found.length && waiting.length) title = waiting[0].s;
+    return {found, title: title && title.length <= 70 ? title : sheet.name, intro: intro.join('\n\n')};
+  };
+  let out = go(false); if (!out.found.length) out = go(true);
+  return Object.assign(sheet, out, {col: start});
+}
+let sheets = [];
+async function openSheet(file) {
+  try {
+    if (file.size > 2e7) throw Error('too big');
+    sheets = (await readWorkbook(await file.arrayBuffer())).filter(s => s.rows.some(r => r.some(c => c.text))).map(readProgram);
+  } catch { return toast("That file couldn't be read. Save it as an Excel workbook (.xlsx) and try again."); }
+  if (!sheets.length) return toast('That spreadsheet looks empty.');
+  $('sheetError').textContent = '';
+  $('sheetList').replaceChildren(...sheets.map((s, n) => sheetBox(s, n)));
+  $('sheetDlg').showModal();
+}
+function sheetBox(s, n) {
+  const programs = unique(items.map(i => i.program)), el = (tag, props, ...kids) => { const x = Object.assign(document.createElement(tag), props); x.append(...kids); return x; };
+  const count = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`, days = unique(s.found.map(x => x.day)), any = s.found.length > 0;
+  // A workbook often still holds older programs, so leave out sheets that are already here.
+  const already = any && programs.find(p => { const have = new Set(items.filter(i => i.program === p).map(i => i.video + i.name)); return s.found.every(x => have.has(x.video + x.name)); });
+  const tick = el('input', {type: 'checkbox', id: 'use' + n, checked: any && !already, disabled: !any});
+  const box = el('fieldset', {}, el('legend', {}, el('label', {className: 'check'}, tick, s.title)));
+  box.append(el('p', {textContent: any ? `${count(s.found.length, 'exercise')} in ${days.length} ${days.length === 1 ? 'group' : 'groups'}` + (already ? `. Already in ${already}.` : '') : 'No exercises found. Choose the right columns below.'}));
+  const bare = s.found.filter(x => !x.video), lost = s.found.filter(x => x.row);
+  if (bare.length) box.append(el('p', {textContent: `No YouTube video: ${bare.map(x => x.name).join(', ')}. You can add one later with Edit.`}));
+  if (lost.length) box.append(el('p', {textContent: `No name in the sheet: row ${lost.map(x => x.row).join(', ')}. Rename it later with Edit.`}));
+  if (any) box.append(el('details', {id: 'see' + n}, el('summary', {textContent: 'See the exercises'}), ...days.flatMap(d => [el('h3', {textContent: d}), el('ul', {}, ...s.found.filter(x => x.day === d).map(x =>
+    el('li', {textContent: [x.name, x.sets && x.sets + ' sets', x.reps].filter(Boolean).join(', ')})))])));
+  const roles = {name: 'Exercise name', video: 'Video link', reps: 'Reps, or sets and reps together', sets: 'Sets', notes: 'Notes', order: 'Order label'}, wide = Math.max(...s.rows.map(r => r.length));
+  const letter = k => (k > 25 ? String.fromCharCode(64 + Math.floor(k / 26)) : '') + String.fromCharCode(65 + k % 26);
+  const sample = k => { const all = s.rows.map(r => r[k]?.text).filter(Boolean), x = all[Math.min(all.length - 1, Math.ceil(all.length / 2))] || ''; return x.length > 28 ? x.slice(0, 28) + '...' : x; };
+  const cols = [...Array(wide).keys()].filter(k => sample(k));
+  box.append(el('details', {id: 'cols' + n, open: !any || !!s.fixed}, el('summary', {textContent: 'Something wrong? Choose the columns'}), ...Object.entries(roles).flatMap(([role, words]) => {
+    const pick = el('select', {id: role + n}, new Option('Not in this sheet', -1), ...cols.map(k => new Option(`Column ${letter(k)}: ${sample(k)}`, k)));
+    pick.value = s.col[role];
+    pick.onchange = () => { s.fixed = {...s.col, [role]: Number(pick.value)}; readProgram(s); const fresh = sheetBox(s, n); box.replaceWith(fresh); $(role + n).focus(); };
+    return [el('label', {htmlFor: role + n, textContent: words}), pick];
+  })));
+  const to = el('select', {id: 'to' + n}, new Option('A new program', ''), ...programs.map(p => new Option('Add to ' + p, p))), name = el('input', {id: 'as' + n, value: s.title, autocomplete: 'off'});
+  name.setAttribute('aria-label', 'New program name'); to.onchange = () => name.hidden = to.value !== '';
+  const more = el('div', {hidden: !tick.checked}, el('label', {htmlFor: 'to' + n, textContent: 'Put them in'}), to, name); tick.onchange = () => more.hidden = !tick.checked;
+  box.append(more); return box;
+}
+function addSheets(e) {
+  e.preventDefault(); const say = (m, id) => { $('sheetError').textContent = m; if (id) $(id).focus(); }, taken = new Set(items.map(i => i.program)), jobs = [];
+  for (const [n, s] of sheets.entries()) {
+    if (!$('use' + n).checked) continue;
+    const to = $('to' + n).value, name = to || $('as' + n).value.trim();
+    if (!name) return say('Enter a name for the new program.', 'as' + n);
+    if (!to && taken.has(name)) return say(`There's already a program called ${name}. Change the name, or choose to add to it.`, 'as' + n);
+    if (!to) taken.add(name); jobs.push([s, name]);
+  }
+  if (!jobs.length) return say('Tick at least one sheet to add.');
+  const old = items, oldNotes = notes, stamp = Date.now(), added = jobs.flatMap(([s, program], j) => s.found.map(({row, ...x}, k) => ({id: `${stamp}-${j}-${k}`, program, ...x})));
+  items = [...items, ...added]; notes = {...notes}; for (const [s, name] of jobs) if (s.intro && !notes[name]) notes[name] = s.intro;
+  current = added[0].id; $('search').value = ''; $('sheetDlg').close(); render(); toVideo();
+  if (store()) toast(`Added ${added.length} exercises`, () => { items = old; notes = oldNotes; store(); render(); });
+}
+const unique = a => [...new Set(a)];
+
+function toast(text, undo) {
+  $('msg').textContent = text; undoFn = undo; $('undo').hidden = !undo; $('toast').hidden = false;
+  clearTimeout(timer); timer = setTimeout(() => $('toast').hidden = true, 9000);
+}
+function store() {
+  if (local) {
+    fetch('/data', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({version: 2, notes, items})})
+      .then(r => { if (!r.ok) throw 0; })
+      .catch(() => toast('Not saved. Open Start Exercise App again, then make the change once more.'));
+    return true;
+  }
+  try { localStorage.setItem(KEY, JSON.stringify({version: 2, notes, items})); return true; }
+  catch { toast('This browser could not save. Save a backup file now.'); return false; }
+}
+function shown() {
+  const q = $('search').value.trim().toLowerCase(), prog = items.find(x => x.id === current)?.program;
+  const list = q ? items.filter(x => (x.name + ' ' + x.desc).toLowerCase().includes(q)) : items.filter(x => x.program === prog);
+  // Keep each day's exercises together, in the order the days first appear.
+  const key = x => x.program + '\n' + x.day, keys = unique(list.map(key));
+  return keys.flatMap(k => list.filter(x => key(x) === k));
+}
+function play(video, name) {
+  if (playing === video) return;
+  if (!video) {
+    const box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button');
+    box.className = 'novideo'; p.textContent = 'No video for this exercise yet'; b.textContent = 'Add a video'; b.onclick = () => $('edit').click();
+    box.append(p, b); $('player').replaceChildren(box); playing = video; return;
+  }
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube.com/embed/${video}?rel=0&playsinline=1`;
+  f.title = name; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  $('player').replaceChildren(f); playing = video;
+}
+// YouTube links inside notes become buttons that play in the same player.
+function showNotes(x) {
+  $('desc').replaceChildren(...x.desc.split(/(https?:\/\/[^\s()]*[^\s().,])/).map(part => {
+    if (!part.startsWith('http')) return part;
+    const v = videoId(part);
+    if (!v) { const a = document.createElement('a'); a.href = part; a.textContent = part; a.target = '_blank'; a.rel = 'noopener'; return a; }
+    const b = document.createElement('button'); b.textContent = 'Play other video';
+    b.onclick = () => { play(v, x.name); $('mainVideo').hidden = false; toVideo(); }; return b;
+  }));
+  $('mainVideo').hidden = true;
+  $('mainVideo').onclick = () => { play(x.video, x.name); $('mainVideo').hidden = true; toVideo(); };
+}
+function render() {
+  $('locked').hidden = true; $('add').hidden = $('sheet').hidden = false;
+  if (!items.length && shared) { askPassword(); return; }
+  $('empty').hidden = items.length > 0; $('app').hidden = !items.length;
+  const x = items.find(i => i.id === current) || items[0];
+  if (!x) { $('player').replaceChildren(); playing = null; return; }
+  current = x.id; try { localStorage.setItem(KEY + '-last', current); } catch {}
+  const list = shown(), searching = !!$('search').value.trim(); let group;
+  $('program').replaceChildren(...unique(items.map(i => i.program)).map(p => new Option(p, p, false, p === x.program)));
+  $('about').hidden = !notes[x.program]; $('aboutText').textContent = notes[x.program] || '';
+  $('none').hidden = list.length > 0;
+  // Redraw the list only when its contents change, so picking an exercise leaves it exactly in place.
+  const sig = JSON.stringify([searching, list]);
+  if (sig !== drawn) { drawn = sig; $('list').replaceChildren(...list.flatMap(i => {
+    const li = document.createElement('li'), b = document.createElement('button'), img = new Image(),
+      t = document.createElement('span'), n = document.createElement('strong'), s = document.createElement('small');
+    picture(img, i.video); img.alt = ''; n.textContent = (i.order ? i.order + '. ' : '') + i.name;
+    s.textContent = [i.sets && i.sets + (i.sets === '1' ? ' set' : ' sets'), i.reps].filter(Boolean).join(', ');
+    t.append(n, s); b.append(img, t); b.dataset.id = i.id;
+    b.onclick = () => { current = i.id; render(); toVideoOnPhone(); };
+    li.append(b);
+    const g = (searching ? i.program + ': ' : '') + i.day; if (g === group) return [li];
+    group = g; const top = document.createElement('li'), h = document.createElement('h3'); h.textContent = g; top.append(h); return [top, li];
+  })); }
+  for (const b of $('list').querySelectorAll('button')) b.setAttribute('aria-current', b.dataset.id === current);
+  $('title').textContent = x.name; $('sets').textContent = x.sets; $('reps').textContent = x.reps; showNotes(x);
+  $('setsBox').hidden = !x.sets; $('repsBox').hidden = !x.reps; $('where').textContent = x.program + ', ' + x.day;
+  $('prev').disabled = $('next').disabled = list.length < 2;
+  play(x.video, x.name); // does nothing if this video is already loaded, so editing never stops it
+}
+function step(d) {
+  const l = shown(); if (!l.length) return;
+  const i = l.findIndex(x => x.id === current);
+  current = l[i < 0 ? 0 : (i + d + l.length) % l.length].id; render(); toVideoOnPhone();
+}
+function preview() {
+  const v = videoId($('fUrl').value); $('preview').hidden = !v; if (v) picture($('preview'), v);
+}
+// A menu of what exists, plus a "New" choice that shows a box to type a name.
+function choices(id, names, label, chosen) {
+  $(id).replaceChildren(...names.map(n => new Option(n, n, false, n === chosen)), new Option(label + '...', '', false, !names.includes(chosen)));
+  $(id + 'New').hidden = $(id).value !== '';
+}
+function pickDays(chosen) {
+  const days = unique(items.filter(i => i.program === $('fProgram').value).map(i => i.day));
+  $('fDayNew').value = days.length ? '' : 'Day 1'; choices('fDay', days, 'New day', chosen ?? days[0]);
+}
+function open(x) {
+  editing = x ? x.id : null; $('dlgTitle').textContent = x ? 'Edit exercise' : 'Add exercise';
+  $('fUrl').value = x?.video ? 'https://www.youtube.com/watch?v=' + x.video : '';
+  $('fName').value = x?.name || ''; $('fSets').value = x?.sets || ''; $('fReps').value = x?.reps || ''; $('fDesc').value = x?.desc || '';
+  const at = x || items.find(i => i.id === current);
+  $('fOrder').value = x?.order || ''; $('fProgramNew').value = at ? '' : 'My exercises';
+  choices('fProgram', unique(items.map(i => i.program)), 'New program', at?.program); pickDays(at?.day);
+  $('error').textContent = ''; preview(); $('dlg').showModal(); $('fUrl').focus();
+}
+$('add').onclick = $('addFirst').onclick = () => open();
+$('edit').onclick = () => open(items.find(x => x.id === current));
+$('cancel').onclick = () => $('dlg').close();
+$('fUrl').oninput = preview;
+$('fProgram').onchange = () => { $('fProgramNew').hidden = $('fProgram').value !== ''; pickDays(); if (!$('fProgram').value) $('fProgramNew').focus(); };
+$('fDay').onchange = () => { $('fDayNew').hidden = $('fDay').value !== ''; if (!$('fDay').value) $('fDayNew').focus(); };
+$('form').onsubmit = e => {
+  e.preventDefault();
+  const val = id => $(id).value.trim(), video = videoId(val('fUrl')) || '';
+  const fail = (id, m) => { $('error').textContent = m; $(id).focus(); };
+  if (!video && val('fUrl')) return fail('fUrl', "That isn't a link to a YouTube video. Open the video on YouTube and copy its link.");
+  if (!val('fName')) return fail('fName', 'Enter the exercise name.');
+  if (val('fSets') && !/^[1-9]\d?(-[1-9]\d?)?$/.test(val('fSets'))) return fail('fSets', 'Enter sets as a number, such as 3 or 2-3.');
+  const program = $('fProgram').value || val('fProgramNew'), day = $('fDay').value || val('fDayNew');
+  if (!program) return fail('fProgramNew', 'Enter a name for the new program.');
+  if (!day) return fail('fDayNew', 'Enter a name for the new day.');
+  const x = {id: editing || Date.now() + '-' + Math.random().toString(36).slice(2), program, day, order: val('fOrder'), video, name: val('fName'), sets: val('fSets'), reps: val('fReps'), desc: val('fDesc')};
+  if (editing) items = items.map(i => i.id === editing ? x : i); else { items.push(x); $('search').value = ''; }
+  current = x.id; $('dlg').close(); if (store()) toast('Saved'); render();
+};
+$('del').onclick = () => {
+  const old = items, x = items.find(i => i.id === current);
+  items = items.filter(i => i !== x); render();
+  if (store()) toast(`Deleted ${x.name}`, () => { items = old; current = x.id; store(); render(); });
+};
+$('sheet').onclick = $('sheetFirst').onclick = () => $('sheetFile').click();
+$('sheetFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) openSheet(f); };
+$('sheetForm').onsubmit = addSheets; $('sheetCancel').onclick = () => $('sheetDlg').close();
+$('delProgram').onclick = () => {
+  const p = items.find(i => i.id === current).program, n = items.filter(i => i.program === p).length;
+  $('delTitle').textContent = `Delete ${p}?`; $('delText').textContent = `This removes the program and its ${n} exercise${n === 1 ? '' : 's'} from this browser. Your other programs stay.`;
+  $('delDlg').showModal();
+};
+$('delNo').onclick = () => $('delDlg').close();
+$('delYes').onclick = () => {
+  $('delDlg').close(); const old = items, oldNotes = notes, p = items.find(i => i.id === current).program;
+  items = items.filter(i => i.program !== p); notes = {...notes}; delete notes[p]; render();
+  if (store()) toast(`Deleted ${p}`, () => { items = old; notes = oldNotes; current = old.find(i => i.program === p).id; store(); render(); });
+};
+$('undo').onclick = () => { $('toast').hidden = true; undoFn?.(); };
+$('prev').onclick = () => step(-1); $('next').onclick = () => step(1); $('search').oninput = render;
+$('program').onchange = () => { $('search').value = ''; current = items.find(x => x.program === $('program').value).id; render(); };
+$('save').onclick = () => download(JSON.stringify({version: 2, notes, items}, null, 2), 'exercise-backup.json');
+$('reload').onclick = askPassword; $('unlockCancel').onclick = render; $('lockCancel').onclick = () => $('lockDlg').close();
+$('unlockShow').onchange = e => $('unlockPw').type = e.target.checked ? 'text' : 'password';
+$('lockShow').onchange = e => $('lockPw').type = $('lockPw2').type = e.target.checked ? 'text' : 'password';
+$('unlockForm').onsubmit = async e => {
+  e.preventDefault(); $('unlockGo').disabled = true; $('unlockError').textContent = '';
+  try {
+    const got = await unlock(shared, $('unlockPw').value), old = items, oldNotes = notes; // Shared programs replace the ones with the same name. Everything else he added stays.
+    const names = new Set(got.items.map(i => i.program));
+    ({items, notes} = clean({items: [...got.items, ...old.filter(i => !names.has(i.program))], notes: {...oldNotes, ...got.notes}}));
+    $('unlockPw').value = ''; current = null; $('search').value = ''; render();
+    if (store()) toast(`Loaded ${got.items.length} exercises`, old.length ? () => { items = old; notes = oldNotes; store(); render(); } : null);
+  } catch { $('unlockError').textContent = "That password didn't work. Check the spelling and try again."; $('unlockPw').focus(); }
+  $('unlockGo').disabled = false;
+};
+$('lock').onclick = () => { $('lockForm').reset(); $('lockPw').type = $('lockPw2').type = 'password'; $('lockError').textContent = ''; $('lockDlg').showModal(); };
+$('lockForm').onsubmit = async e => {
+  e.preventDefault(); const p = tidy($('lockPw').value), say = m => $('lockError').textContent = m;
+  if (p.length < 16 || p.split(' ').length < 4) return say('Use at least four words and 16 characters, with spaces between the words.');
+  if (p !== tidy($('lockPw2').value)) return say("The two passwords don't match.");
+  $('lockGo').disabled = true; say('');
+  try {
+    download(JSON.stringify(await lockUp({version: 2, notes, items}, p)), LOCKED);
+    $('lockForm').reset(); $('lockDlg').close(); toast('Made exercises.locked.json. Upload it to GitHub next to index.html.');
+  } catch { say('This browser could not make the file. Try the latest Chrome.'); }
+  $('lockGo').disabled = false;
+};
+$('restore').onclick = $('restoreFirst').onclick = () => $('file').click();
+$('file').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const got = clean(JSON.parse(await f.text())); if (!got.items.length) throw 0;
+    const old = items, oldNotes = notes; ({items, notes} = got); current = null; $('search').value = ''; render();
+    if (store()) toast(`Loaded ${items.length} exercises`, () => { items = old; notes = oldNotes; store(); render(); });
+  } catch { toast("That file isn't an exercise backup."); }
+};
+try { ({items, notes} = clean(JSON.parse(localStorage.getItem(KEY)))); current = localStorage.getItem(KEY + '-last'); } catch {}
+$('notice').hidden = location.protocol !== 'file:';
+(async () => {
+  if (location.hostname === 'localhost') try {
+    const r = await fetch('/data');
+    if (r.ok && r.headers.get('X-Exercise-App')) {
+      ({items, notes} = clean(await r.json())); local = true;
+      $('savedWhere').textContent = 'Exercises are saved in the Exercise App folder on this Mac. Save a backup file to keep a spare copy.';
+    }
+  } catch {}
+  if (local) return render();
+  if (items.length) { render(); findShared(); } else { await findShared(); render(); }
+})();
+}
+</script>
+</body>
+</html>
